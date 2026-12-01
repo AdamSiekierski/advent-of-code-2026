@@ -1,0 +1,5 @@
+node_modules
+.DS_Store
+.env
+# AoC asks not to publish puzzle inputs
+src/*/resources/input.txt
