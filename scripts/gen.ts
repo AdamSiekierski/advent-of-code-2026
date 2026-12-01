@@ -39,24 +39,6 @@ export function part2(input: string): number {
   return 0;
 }
 `,
-  [`${dir}/__tests__/${dayName}.test.ts`]: `// Advent of Code ${YEAR} - Day ${day}
-
-import { describe, expect, test } from 'bun:test';
-import { part1 } from '../part1.ts';
-import { part2 } from '../part2.ts';
-
-const example = \`\`;
-
-describe('Day ${day}', () => {
-  test('Part 1', () => {
-    expect(part1(example)).toBe(0);
-  });
-
-  test('Part 2', () => {
-    expect(part2(example)).toBe(0);
-  });
-});
-`,
 };
 
 async function create(path: string, content: string) {
