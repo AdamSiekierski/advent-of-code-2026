@@ -1,13 +1,15 @@
-import { exists, mkdir } from 'node:fs/promises';
-import { dirname } from 'node:path';
-import { styleText } from 'node:util';
+import { exists, mkdir } from "node:fs/promises";
+import { dirname } from "node:path";
+import { styleText } from "node:util";
 
 const YEAR = 2026;
-const dayName = Bun.argv[2] ?? '';
+const dayName = Bun.argv[2] ?? "";
 
 // ponytail: AoC has 12 days since 2025
 if (!/^day(0[1-9]|1[0-2])$/.test(dayName)) {
-  console.error(styleText('red', '* error ') + 'Usage: bun gen dayXX (day01..day12)');
+  console.error(
+    styleText("red", "* error ") + "Usage: bun gen dayXX (day01..day12)",
+  );
   process.exit(1);
 }
 const day = Number(dayName.slice(3));
@@ -43,24 +45,32 @@ export function part2(input: string): number {
 
 async function create(path: string, content: string) {
   if (await exists(path)) {
-    console.log(styleText('yellow', '* ignoring ') + `${path} already exists`);
+    console.log(styleText("yellow", "* ignoring ") + `${path} already exists`);
     return;
   }
   await mkdir(dirname(path), { recursive: true });
   await Bun.write(path, content);
-  console.log(styleText('green', '* creating ') + path);
+  console.log(styleText("green", "* creating ") + path);
 }
 
-for (const [path, content] of Object.entries(files)) await create(path, content);
+for (const [path, content] of Object.entries(files))
+  await create(path, content);
 
 // Bun loads .env automatically
 const session = process.env.AOC_SESSION;
 if (!session) {
-  console.log(styleText('yellow', '* skipping ') + 'input download, AOC_SESSION not set');
+  console.log(
+    styleText("yellow", "* skipping ") + "input download, AOC_SESSION not set",
+  );
 } else {
   const res = await fetch(`https://adventofcode.com/${YEAR}/day/${day}/input`, {
     headers: { cookie: `session=${session}` },
   });
-  if (res.ok) await create(`${dir}/resources/input.txt`, (await res.text()).trimEnd());
-  else console.error(styleText('red', '* error ') + `input download failed: ${res.status} ${res.statusText}`);
+  if (res.ok)
+    await create(`${dir}/resources/input.txt`, (await res.text()).trimEnd());
+  else
+    console.error(
+      styleText("red", "* error ") +
+        `input download failed: ${res.status} ${res.statusText}`,
+    );
 }
