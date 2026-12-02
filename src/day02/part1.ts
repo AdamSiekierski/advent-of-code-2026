@@ -2,20 +2,25 @@
 
 const waypoints = ["r", "o", "y", "g", "b", "v"];
 
+function getPointsDistance(prev: string, point: string) {
+  const prevIndex = waypoints.indexOf(prev);
+  const currIndex = waypoints.indexOf(point);
+
+  const pointsDistance =
+    prevIndex < currIndex
+      ? currIndex - prevIndex
+      : waypoints.length - prevIndex + currIndex;
+
+  return pointsDistance
+}
+
+
 export function calculateDistance(route: string[]) {
   const { distance } = route.reduce<{ distance: number; prev: string }>(
     ({ distance, prev }, point) => {
-      const prevIndex = waypoints.indexOf(prev);
-      const currIndex = waypoints.indexOf(point);
-
-      const pointsDistance =
-        prevIndex < currIndex
-          ? currIndex - prevIndex
-          : waypoints.length - prevIndex + currIndex;
-
       return {
         prev: point,
-        distance: distance + pointsDistance,
+        distance: distance + getPointsDistance(prev, point),
       };
     },
     {
