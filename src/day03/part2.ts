@@ -21,6 +21,8 @@ function validateSquareDiagonal(
   const shiftY = y2 - y1;
 
   return (
+    shiftX > 0 &&
+    shiftY >= 0 &&
     at(x1, y1) === TREE &&
     at(x2, y2) === TREE &&
     at(x2 - shiftY, y2 + shiftX) === TREE &&
@@ -48,20 +50,18 @@ export function part2(input: string): number {
     }
   }
 
-  return (
-    treePairs.reduce((squares, pair) => {
-      if (
-        validateSquareDiagonal(
-          map,
-          pair[0][0],
-          pair[0][1],
-          pair[1][0],
-          pair[1][1],
-        )
-      ) {
-        return squares + 1;
-      }
-      return squares;
-    }, 0) / 2
-  );
+  return treePairs.reduce((squares, pair) => {
+    if (
+      validateSquareDiagonal(
+        map,
+        pair[0][0],
+        pair[0][1],
+        pair[1][0],
+        pair[1][1],
+      )
+    ) {
+      return squares + 1;
+    }
+    return squares;
+  }, 0);
 }
